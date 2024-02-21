@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fdlift"
+version = "0.1.0"
+description = "Approximate functional-dependency discovery for provider-directory rosters, gated by a permutation baseline."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "fdlift contributors" }]
+keywords = ["data-quality", "functional-dependencies", "data-profiling", "duckdb"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "duckdb>=1.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+]
+
+[project.scripts]
+fdlift = "fdlift.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fdlift"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
